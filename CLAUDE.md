@@ -1,7 +1,21 @@
 # CLAUDE.md — Anurag Kar's Personal Portfolio (Devon)
 
 ## Project Overview
-Hugo-based static portfolio website for Anurag Kar, hosted on Netlify at `https://anuragkar.netlify.app/`. Custom-built (no external theme). Built with Bootstrap 5 + custom SCSS/JS.
+Hugo-based static portfolio website for Anurag Kar, hosted on Netlify at `https://anuragkar.netlify.app/`. Custom-built (no external theme). Built with Bootstrap 5 + custom SCSS/JS. Sections: home, About/resume, Projects, Blogs, and Study notes (SDE interview prep).
+
+**Read STATUS.md at the start of every session; update it at the end of every task.**
+
+## Folder Map
+| Path | Contents |
+|------|----------|
+| `assets/` | SCSS, JS, metadata (manifest) — processed by Hugo Pipes |
+| `blog-src/` | Blog post HTML sources |
+| `content/study/` | Study notes, one folder per track |
+| `data/` | All page content as TOML (read-only, see Rules) |
+| `layouts/` | Templates, partials, Markdown render hooks |
+| `static/` | Served as-is: `_headers`, `service_worker.js`, images |
+| `tools/`, `tests/browser/` | Build checks and headless-Chrome tests |
+| `public/` | Local build output (gitignored); Netlify builds its own |
 
 ## Architecture
 - **Framework**: Hugo 0.163.3 extended (pinned in `netlify.toml` and `.github/workflows/ci.yml`; keep them equal)
@@ -54,6 +68,8 @@ npm test             # build (.build/, --panicOnWarning) + check-build + browser
 ```
 `hugo server` doesn't send `static/_headers`, so CSP problems only show in `npm test`.
 
+**Deploy**: push to `main` → Netlify builds (`hugo --gc --minify`) and deploys to production; PRs get Deploy Previews. GitHub Actions CI (`.github/workflows/ci.yml`) only runs the checks and does not deploy.
+
 ## Rules
 - **Do not change TOML data files** — content is fixed
 - **Do not change theme** — custom-built, no external theme
@@ -69,6 +85,6 @@ npm test             # build (.build/, --panicOnWarning) + check-build + browser
 - Service worker `static/service_worker.js` must stay at `/service_worker.js` (root scope); bump `CACHE` when its rules change
 
 ## Known Issues
-- The old SmtpJS Gmail password (removed) is still in git history — it must be rotated
+- The old SmtpJS Gmail password is still in git history (already rotated, so it no longer works)
 - Netlify Forms must be enabled for the site (Forms → enable form detection) for the contact form to receive submissions
-- `public/` is tracked in git but Netlify builds its own; tests build to `.build/` (gitignored)
+- `public/` and `.build/` are gitignored; Netlify builds its own, tests build to `.build/`
