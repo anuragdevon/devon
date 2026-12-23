@@ -4,7 +4,7 @@ subtitle: "Every system sends them. Few send them well."
 description: "Templates instead of raw text, per-channel senders with provider failover, retries with backoff and jitter, preference filters, idempotency by request ID, and the path to an async pipeline."
 date: 2026-11-12
 track: lld
-weight: 9
+weight: 11
 ---
 
 "Design a service other teams call to notify users by SMS, email or push" is a very practical SDE2 question, because every product needs it and most get it slightly wrong. The design is a handful of small patterns working together: a strategy per channel, an adapter per vendor, a chain of filters, and retries wrapped around the providers.

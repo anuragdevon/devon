@@ -4,7 +4,7 @@ subtitle: "A mini Redis in forty minutes."
 description: "Lazy plus active expiry, LRU eviction, the conditional remove that avoids a subtle race, and the follow-ups: transactions, persistence and distribution."
 date: 2026-11-12
 track: lld
-weight: 11
+weight: 13
 ---
 
 An in-memory key-value store with expiry is a favourite for backend roles because it tests concurrency, expiry, eviction and API design at once. The core is small; the marks come from the details: never returning an expired key, never deleting a value a concurrent write just stored, and keeping the locks narrow.

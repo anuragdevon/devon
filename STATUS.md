@@ -1,6 +1,6 @@
 # STATUS
 
-**Last updated:** 2026-12-10
+**Last updated:** 2026-12-23
 
 ## Setup
 - Node ≥ 22 (CI uses 24), Hugo 0.163.3 extended (local is the Homebrew build), Google Chrome for browser tests.
@@ -13,7 +13,7 @@
 |------|-------|------|
 | Portfolio (home/about/projects/blogs) | Live | Project entries to update |
 | Blogs | 11 posts incl. Building Auragika Parts 1–5 | More posts planned |
-| Study notes | Live, 35 notes: fundamentals 7, behavioural 7, ai-era 4, dsa 6, lld 11 | More notes/tracks planned |
+| Study notes | Live, 37 notes: fundamentals 7, behavioural 7, ai-era 4, dsa 6, lld 13 (OOP + SOLID drills added 2026-12-23) | More notes/tracks planned |
 | Study progress (localStorage) | Shipped | — |
 | Security hardening (CSP, SRI, SmtpJS removed, Gmail password rotated) | Done | — |
 | Contact form (Netlify Forms) | Code shipped | Confirm form detection is enabled in Netlify |

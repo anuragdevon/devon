@@ -4,7 +4,7 @@ subtitle: "Keep going while there's somewhere to go."
 description: "Cars that follow the LOOK algorithm with two sorted sets of stops, a pluggable dispatcher, a tick-driven simulation you can test, and maintenance and peak-hour modes."
 date: 2026-11-12
 track: lld
-weight: 7
+weight: 9
 ---
 
 The elevator question is about state and scheduling. Each car keeps moving in its direction while it has stops ahead, then turns around. A dispatcher decides which car answers a hall call, and that decision is the part the business will want to change, so it's a strategy.

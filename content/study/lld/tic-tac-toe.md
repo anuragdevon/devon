@@ -4,7 +4,7 @@ subtitle: "It looks easy. That's the trap."
 description: "Clean separation between board, players and rules, an O(1) win check with counters, undo from a move history, and how the same skeleton becomes Connect Four or Snake & Ladder."
 date: 2026-11-12
 track: lld
-weight: 10
+weight: 12
 ---
 
 Nobody fails tic-tac-toe because the game is hard. They fail because the board knows about turns, the win check rescans everything, and adding a third player means rewriting the class. The interviewer is grading modelling, separation of concerns and extensibility, and the same skeleton carries over to most board-game questions.

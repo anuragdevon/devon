@@ -4,7 +4,7 @@ subtitle: "Pick the algorithm by what you can afford to get wrong."
 description: "Token bucket, sliding-window log and fixed window behind one interface, per-key locking, tiers from config, and the fail-open versus fail-closed decision once it's distributed."
 date: 2026-11-12
 track: lld
-weight: 6
+weight: 8
 ---
 
 A rate limiter is small enough to code completely in an interview and deep enough to fill the follow-ups. Put each algorithm behind one interface, keep state per client so clients never contend, and be ready to compare the algorithms honestly: each one is wrong in a different way.

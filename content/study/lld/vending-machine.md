@@ -4,7 +4,7 @@ subtitle: "The State pattern's home ground."
 description: "Behaviour that depends on state without an if-ladder in every method, change-making that rolls back cleanly, and the extensions: card payments, maintenance mode, low-stock alerts."
 date: 2026-11-12
 track: lld
-weight: 8
+weight: 10
 ---
 
 This is the classic State-pattern question. The interviewer wants to see that what a button does depends on the machine's state, and that you got there without a giant `if (state == …)` block in every method. Draw the states and transitions first; the code then writes itself.

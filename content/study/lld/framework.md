@@ -72,6 +72,13 @@ Low-level design rounds check whether you can turn a fuzzy requirement into clea
 | A temporary hold (a seat held for 10 minutes) | A hold with an expiry timestamp, plus lazy cleanup or a `ScheduledExecutorService` |
 | Across multiple servers | A DB unique constraint, `SELECT … FOR UPDATE`, optimistic versioning, or a Redis lock with a fencing token |
 
+## Warm up first
+
+Two sets of small drills to lock in the fundamentals before the full designs:
+
+- [OOP concepts](/study/lld/oop-concepts-practice/): ten problems, one concept each.
+- [SOLID principles](/study/lld/solid-principles-practice/): eleven refactoring drills, two per principle plus a capstone.
+
 ## The designs in this track
 
 | # | Problem | Main patterns and skills tested |

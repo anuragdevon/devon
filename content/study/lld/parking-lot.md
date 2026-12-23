@@ -4,7 +4,7 @@ subtitle: "The warm-up that's really about concurrency."
 description: "Spot allocation and pricing as strategies, a lock-free compare-and-set so two gates never hand out the same spot, and the follow-ups: EV spots, peak pricing, reservations."
 date: 2026-11-12
 track: lld
-weight: 2
+weight: 4
 ---
 
 The parking lot is the most common LLD warm-up, and it's easy to over-model. Keep the entities small, make allocation and pricing pluggable, and spend your energy on the one hard part: several gates working at once must never assign the same spot.

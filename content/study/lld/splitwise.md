@@ -4,7 +4,7 @@ subtitle: "Money in integers, balances that always sum to zero."
 description: "Expense sharing with equal, exact and percent splits as strategies, a balance sheet that never loses a cent to rounding, and the greedy algorithm for simplifying debts."
 date: 2026-11-12
 track: lld
-weight: 4
+weight: 6
 ---
 
 Expense sharing looks like bookkeeping, but it tests validation, money handling and one neat algorithm. The rule that makes everything else easy: store money as integers in the smallest unit, and distribute remainders deterministically, so every balance sheet sums to exactly zero.

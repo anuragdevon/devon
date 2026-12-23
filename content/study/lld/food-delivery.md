@@ -4,7 +4,7 @@ subtitle: "Keep the scope tight. The trap is designing everything."
 description: "Cart to doorstep: an order state machine as a transition table, pricing as a chain of rules, delivery-partner assignment as a strategy, and idempotent order placement."
 date: 2026-11-12
 track: lld
-weight: 3
+weight: 5
 ---
 
 Food delivery is a favourite because everyone understands the domain, which also makes it easy to wander off into search ranking and maps. Don't. Agree on a tight core: cart, checkout, the order lifecycle, assigning a delivery partner, notifications, and placing an order exactly once.

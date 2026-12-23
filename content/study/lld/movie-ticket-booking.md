@@ -4,7 +4,7 @@ subtitle: "Two people, one seat, the same millisecond."
 description: "Seat holds that are all-or-nothing, expire on their own and never deadlock, an idempotent payment flow with automatic refunds, and how to do it across many servers."
 date: 2026-11-12
 track: lld
-weight: 5
+weight: 7
 ---
 
 This is *the* concurrency question. The browsing part takes five minutes; the interviewer will spend the rest of the round on two users selecting the same seat at the same moment. Model a seat's state per show, hold seats atomically with an expiry, and handle the late payment that arrives after the hold has gone.
