@@ -205,7 +205,7 @@ test('contact form shows an error when the post fails', async () => {
 
 test('projects: the five Auragika apps come first and link to their live sites', async () => {
   const p = await open('projects', 1280, 900, false, '/projects/');
-  const cards = await p.eval("[...document.querySelectorAll('.proj-card')].map(c => [c.querySelector('.proj-title').textContent.trim(), c.querySelector('.proj-link').getAttribute('href')])");
+  const cards = await p.eval("[...document.querySelectorAll('.proj-card')].map(c => [c.querySelector('.proj-title').textContent.trim(), c.querySelector('.proj-link')?.getAttribute('href')])");
   assert.deepEqual(cards.slice(0, 5), [
     ['QuizClash', 'https://quizclash.auragika.com/'],
     ['Auragika', 'https://auragika.com/'],
@@ -214,6 +214,10 @@ test('projects: the five Auragika apps come first and link to their live sites',
     ['Grove', 'https://grove.auragika.com/'],
   ]);
   assert.ok(!cards.some(([t]) => /Anuragika Routine|Finance Tracker|Auragika Universe/.test(t)), 'old project names still listed');
+  assert.equal(await p.eval("[...document.querySelectorAll('.proj-card')].filter(c => !c.querySelector('.proj-link') && !c.querySelector('.proj-note')?.textContent.trim()).length"), 0, 'a project has neither a link nor a note');
+  assert.equal(await p.eval("[...document.querySelectorAll('.proj-nav a')].every(a => document.getElementById(a.hash.slice(1))?.nextElementSibling?.matches('.proj-card'))"), true, 'a group link points at nothing');
+  const listed = (fs.readFileSync('data/projects.toml', 'utf8').match(/^\[\[project\]\]/gm) || []).length;
+  assert.equal(cards.length, listed, 'a project is missing from the page (check its group)');
   await p.close();
 });
 

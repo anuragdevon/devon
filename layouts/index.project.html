@@ -6,10 +6,18 @@
       <h2>Projects</h2>
       <p>Things I've built.</p>
     </div>
-    {{ range $i, $p := .project }}
+    {{ $all := .project }}
+    <nav class="proj-nav animate-on-scroll" aria-label="Project groups">
+      {{ range .groups }}
+      <a href="#{{ . | urlize }}">{{ . }} <span>{{ len (where $all "group" .) }}</span></a>
+      {{ end }}
+    </nav>
+    {{ range $group := .groups }}
+    <h3 class="proj-group" id="{{ $group | urlize }}">{{ $group }}</h3>
+    {{ range $i, $p := where $all "group" $group }}
     <div class="proj-card animate-on-scroll stagger-{{ add (mod $i 8) 1 }}">
       <div class="proj-head">
-        <h3 class="proj-title">{{ $p.title }}</h3>
+        <h4 class="proj-title">{{ $p.title }}</h4>
         <span class="proj-date">{{ $p.date }}</span>
       </div>
       <p class="proj-desc">{{ $p.sample }}</p>
@@ -19,9 +27,14 @@
           {{ partial "inline-svg" . }}
           {{ end }}
         </div>
-        <a href="{{ $p.link }}" target="_blank" rel="noopener" class="proj-link">View →</a>
+        {{ with $p.link }}
+        <a href="{{ . }}" target="_blank" rel="noopener" class="proj-link">View →<span class="visually-hidden"> {{ $p.title }}</span></a>
+        {{ else }}
+        <span class="proj-note">{{ $p.note }}</span>
+        {{ end }}
       </div>
     </div>
+    {{ end }}
     {{ end }}
   </div>
 </section>
