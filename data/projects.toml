@@ -1,5 +1,10 @@
+# Projects page, grouped in this order. A project needs a link, or a note saying why there isn't one
+# (private code, in beta). Links must work for a visitor who isn't signed in to GitHub.
+groups = ["Auragika", "AI and developer tools", "Apps and games", "Backend and APIs", "Linux and automation", "Websites", "Experiments, robotics and design"]
+
 [[project]]
 title = "QuizClash"
+group = "Auragika"
 date = "2026"
 sample = "Real-time quiz battles — play solo for the leaderboard or challenge up to 7 friends with a room code; faster right answers score more. Hugo + Firebase front end with a server-authoritative Go game server on Cloud Run. Live with 300+ users."
 link = "https://quizclash.auragika.com/"
@@ -7,6 +12,7 @@ tech = ["hugo", "firebase", "golang", "googlecloud"]
 
 [[project]]
 title = "Auragika"
+group = "Auragika"
 date = "2025"
 sample = "Home of Auragika, the self-hosted studio Anurag & Ruchika run — travel plans, kitchen experiments and the suite of apps we build, as an installable, offline-ready PWA."
 link = "https://auragika.com/"
@@ -14,6 +20,7 @@ tech = ["hugo", "css", "js"]
 
 [[project]]
 title = "Cadence"
+group = "Auragika"
 date = "2025"
 sample = "Daily routines, habits and to-dos designed for two — flexible interval scheduling, coin reward system, friend sharing, and Firebase sync across devices."
 link = "https://cadence.auragika.com/"
@@ -21,6 +28,7 @@ tech = ["hugo", "firebase", "js"]
 
 [[project]]
 title = "Pebble"
+group = "Auragika"
 date = "2024"
 sample = "Shared and personal expense tracker — 7 split modes, live settlement calculation, budgets, monthly grouping, yearly charts, and real-time Firebase sync."
 link = "https://pebble.auragika.com/"
@@ -28,167 +36,183 @@ tech = ["hugo", "firebase", "js"]
 
 [[project]]
 title = "Grove"
+group = "Auragika"
 date = "2026"
 sample = "A private PWA for trusted circles — family, close friends, couples. A shared space to store the things that matter, track habits and mood, and talk about them in real time."
 link = "https://grove.auragika.com/"
 tech = ["hugo", "firebase", "js"]
 
 [[project]]
-title = "grpcterm"
+title = "Ripple"
+group = "Auragika"
 date = "2026"
-sample = "Keyboard-driven terminal UI for interacting with gRPC servers — service discovery via reflection or .proto files, all 4 call types, persistent request history."
-link = "https://github.com/anuragdevon/grpcterm"
-tech = ["golang"]
-
-[[project]]
-title = "Subtrack"
-date = "2026"
-sample = "Mobile-first PWA to track every subscription — monthly burn, renewal alerts, category insights, dark/light theme, and real-time sync via Firebase."
-link = "https://github.com/anuragdevon/subtrack"
+sample = "Life goals broken into small steps, with a bubble that fills as you finish them and coins along the way."
+link = "https://auragikaripple.netlify.app/"
 tech = ["hugo", "firebase", "js"]
 
 [[project]]
+title = "Ember"
+group = "Auragika"
+date = "2026"
+sample = "A daily weight log with room for notes and reflections beside it."
+note = "In beta"
+tech = ["hugo", "firebase", "js"]
+
+[[project]]
+title = "Auragika Drive"
+group = "Auragika"
+date = "2026"
+sample = "A 3D driving school in the browser: practise the clutch, gears, signals and reverse parking on Bengaluru-style roads."
+note = "Coming soon"
+tech = ["js"]
+
+[[project]]
+title = "Inkwise"
+group = "Auragika"
+date = "2026"
+sample = "A YouTube channel of hand-drawn explainers on games and tech, usually under a minute, with the sources linked in every video."
+link = "https://www.youtube.com/@InkWise-ra"
+tech = ["python"]
+
+[[project]]
+title = "Claude Live"
+group = "AI and developer tools"
+date = "2026"
+sample = "See every Claude Code session on your computer as a robot in a small town: it builds, reads, thinks, and waves when it needs you. Go server with no dependencies, canvas front end."
+link = "https://github.com/auragika/claude-live"
+tech = ["golang", "js", "css"]
+
+[[project]]
+title = "oncall-agent"
+group = "AI and developer tools"
+date = "2026"
+sample = "An AI agent that investigates outages step by step and needs approval before it changes anything. Measured against a single plain prompt, and honest about when that is the better choice."
+link = "https://github.com/anuragdevon/oncall-agent"
+tech = ["golang", "js"]
+
+[[project]]
+title = "grpcterm"
+group = "AI and developer tools"
+date = "2026"
+sample = "Keyboard-driven terminal UI for interacting with gRPC servers — service discovery via reflection or .proto files, all 4 call types, persistent request history."
+note = "Private code"
+tech = ["golang"]
+
+[[project]]
 title = "kafkatui"
+group = "AI and developer tools"
 date = "2025"
 sample = "Fast, keyboard-driven terminal UI for browsing and interacting with Apache Kafka clusters — topics, consumer groups, and live message tailing."
-link = "https://github.com/anuragdevon/kafkatui"
+note = "Private code"
 tech = ["golang"]
 
 [[project]]
 title = "logq"
+group = "AI and developer tools"
 date = "2025"
 sample = "Fast keyboard-driven CLI + TUI for querying structured logs — filter by level, service, time range, and field expressions without grep gymnastics."
-link = "https://github.com/anuragdevon/logq"
+note = "Private code"
 tech = ["golang"]
-
-[[project]]
-title = "Timeboxing"
-date = "2025"
-sample = "Focus timer PWA built on Hugo — box library with custom emoji and durations, circular countdown ring, session log with monthly calendar, push notifications."
-link = "https://github.com/anuragdevon/timeboxing"
-tech = ["hugo", "firebase", "js"]
-
-[[project]]
-title = "CampusHire"
-date = "2023"
-sample = "Django REST API for placement management — student profiles, job listings, application tracking, and recruiter dashboards."
-link = "https://github.com/anuragdevon/campus-hire"
-tech = ["python", "django"]
-
-[[project]]
-title = "PassWarden"
-date = "2023"
-sample = "Password Safe API — secure credential storage, vault management, and access control built with Python, Django, and PostgreSQL."
-link = "https://github.com/anuragdevon/passwarden"
-tech = ["python", "django"]
-
-[[project]]
-title = "Authit-Go"
-date = "2022"
-sample = "Generic authentication microservice in Go — JWT, refresh tokens, role-based access, and Firebase integration."
-link = "https://github.com/anuragdevon/authit-go"
-tech = ["golang", "firebase"]
-
-[[project]]
-title = "Authit-Python"
-date = "2022"
-sample = "Fast authentication module built with FastAPI and Firebase — drop-in auth layer for any Python service."
-link = "https://github.com/anuragdevon/authit-python"
-tech = ["python", "fastapi", "firebase"]
-
-[[project]]
-title = "API Gateway"
-date = "2022"
-sample = "gRPC API gateway in Go providing routing, auth middleware, and load balancing for a food-ordering microservices backend."
-link = "https://github.com/anuragdevon/api-gateway"
-tech = ["golang"]
-
-[[project]]
-title = "Order Service"
-date = "2022"
-sample = "Order microservice in Go gRPC — handles cart, checkout, and order lifecycle for a food-ordering application."
-link = "https://github.com/anuragdevon/order"
-tech = ["golang"]
-
-[[project]]
-title = "NikWallet"
-date = "2022"
-sample = "Simple wallet service in Go — account creation, deposits, withdrawals, and transfers with full transaction history."
-link = "https://github.com/anuragdevon/nikwallet"
-tech = ["golang"]
-
-[[project]]
-title = "Multiplayer Card Game"
-date = "2022"
-sample = "Command-line multiplayer card game in Go for 2–4 players — turn management, hand evaluation, and real-time game state over TCP."
-link = "https://github.com/anuragdevon/multiplayer_card_game"
-tech = ["golang"]
-
-[[project]]
-title = "Shortify"
-date = "2021"
-sample = "URL shortener in Go and Redis — fast redirect, click analytics, and custom slug support."
-link = "https://github.com/anuragdevon/Shortify"
-tech = ["golang"]
-
-[[project]]
-title = "GoPrompt"
-date = "2021"
-sample = "Custom interactive shell in Go — command history, tab completion, piping, and built-in utilities."
-link = "https://github.com/anuragdevon/goprompt-repo"
-tech = ["golang"]
-
-[[project]]
-title = "LifePulse"
-date = "2021"
-sample = "Flutter app that reads live heart-rate data from a Bluetooth module, displays it as real-time graphs, and alerts on anomalies."
-link = "https://github.com/anuragdevon/lifepulse-repo"
-tech = ["flutter", "dart"]
-
-[[project]]
-title = "Virtual Car Automation"
-date = "2021"
-sample = "Real-time virtual car simulation using Python sockets and Termux — remote control over a local network with live telemetry."
-link = "https://github.com/anuragdevon/virtual-car-automation"
-tech = ["python", "bash"]
-
-[[project]]
-title = "DockerPress"
-date = "March 2023"
-sample = "Set of scripts to automate the wordpress setup and deployment using Docker containers."
-link = "https://github.com/anuragdevon/dockerpress"
-tech = ["bash", "docker"]
 
 [[project]]
 title = "CI-Toolbox"
+group = "AI and developer tools"
 date = "November 2021"
 sample = "A minified CI tool to integrate in any small project, can be extended to make it aligned to individual needs."
 link = "https://github.com/anuragdevon/CI-Toolbox"
 tech = ["python"]
 
 [[project]]
-title = "ChatRoom"
-date = "February 2022"
-sample = "Created a chatroom using django channels — real-time messaging with WebSocket support."
-link = "https://github.com/anuragdevon/chatroom"
+title = "Django Starter"
+group = "AI and developer tools"
+date = "2023"
+sample = "A script that sets up an empty Django project with the settings I use for development and production."
+link = "https://github.com/anuragdevon/devon-django-create"
+tech = ["bash", "django"]
+
+[[project]]
+title = "Homeward"
+group = "Apps and games"
+date = "2026"
+sample = "A story-driven 3D exploration game for the browser, with gamepad support and a second player who flies along."
+note = "In development"
+tech = ["js"]
+
+[[project]]
+title = "Subtrack"
+group = "Apps and games"
+date = "2026"
+sample = "Mobile-first PWA to track every subscription — monthly burn, renewal alerts, category insights, dark/light theme, and real-time sync via Firebase."
+link = "https://github.com/anuragdevon/subtrack"
+tech = ["hugo", "firebase", "js"]
+
+[[project]]
+title = "Timeboxing"
+group = "Apps and games"
+date = "2025"
+sample = "Focus timer PWA built on Hugo — box library with custom emoji and durations, circular countdown ring, session log with monthly calendar, push notifications."
+note = "Private code"
+tech = ["hugo", "firebase", "js"]
+
+[[project]]
+title = "Daily Dashboard"
+group = "Apps and games"
+date = "2026"
+sample = "One screen for the day: clock, weather, air quality, news, Spotify, targets and disaster alerts for India."
+note = "Private code"
+tech = ["hugo", "js"]
+
+[[project]]
+title = "Conway's Game of Life"
+group = "Apps and games"
+date = "2023"
+sample = "Conway's Game of Life in Go, written test first."
+link = "https://github.com/anuragdevon/conways_game_of_life"
+tech = ["golang"]
+
+[[project]]
+title = "Multiplayer Card Game"
+group = "Apps and games"
+date = "2022"
+sample = "Command-line multiplayer card game in Go for 2–4 players — turn management, hand evaluation, and real-time game state over TCP."
+link = "https://github.com/anuragdevon/multiplayer_card_game"
+tech = ["golang"]
+
+[[project]]
+title = "Notezen"
+group = "Apps and games"
+date = "2022"
+sample = "A small note-taking app that stays simple."
+link = "https://github.com/anuragdevon/notezen-app"
+tech = ["python"]
+
+[[project]]
+title = "Video Chat"
+group = "Apps and games"
+date = "2021"
+sample = "Video calls in the browser, built with Django and the Agora SDK."
+link = "https://github.com/anuragdevon/video-chat-django"
 tech = ["django", "python"]
 
 [[project]]
-title = "Tiny-i3bar"
-date = "October 2021"
-sample = "tiny-i3bar is a lightweight and customizable i3 status bar written in Bash."
-link = "https://github.com/anuragdevon/tiny-i3bar"
-tech = ["bash"]
+title = "ChatRoom"
+group = "Apps and games"
+date = "February 2022"
+sample = "Created a chatroom using django channels — real-time messaging with WebSocket support."
+note = "Archived"
+tech = ["django", "python"]
 
 [[project]]
-title = "SmartSocials"
-date = "August 2021"
-sample = "Contains automation bots for different social networking platforms."
-link = "https://github.com/anuragdevon/SmartSocials"
+title = "Sockets Chat"
+group = "Apps and games"
+date = "2022"
+sample = "A chat server where you join a room and talk to your team."
+link = "https://github.com/anuragdevon/sockets-chat"
 tech = ["python"]
 
 [[project]]
 title = "WeatherWizard"
+group = "Apps and games"
 date = "July 2021"
 sample = "Python Django web app and CLI tool that uses OpenWeather API to provide weather forecasts."
 link = "https://github.com/anuragdevon/WeatherWizard"
@@ -196,20 +220,23 @@ tech = ["python", "django"]
 
 [[project]]
 title = "NetClon"
+group = "Apps and games"
 date = "July 2021"
 sample = "A minimalist video management system resembling Netflix's video handling, built with Django."
 link = "https://github.com/anuragdevon/NetClon"
 tech = ["django", "python"]
 
 [[project]]
-title = "Personal Website"
-date = "June 2021"
-sample = "Earlier website modified and rebuilt using the Hugo framework."
-link = "https://anuragkar.netlify.app/"
-tech = ["hugo"]
+title = "LifePulse"
+group = "Apps and games"
+date = "2021"
+sample = "Flutter app that reads live heart-rate data from a Bluetooth module, displays it as real-time graphs, and alerts on anomalies."
+link = "https://github.com/anuragdevon/lifepulse-repo"
+tech = ["flutter", "dart"]
 
 [[project]]
 title = "Positively"
+group = "Apps and games"
 date = "May 2021"
 sample = "Android AI app made using Flutter SDK as a part of Hackathon."
 link = "https://github.com/Hack-IIITDM/Positively"
@@ -217,13 +244,215 @@ tech = ["flutter", "tensor"]
 
 [[project]]
 title = "HostelMaven"
+group = "Apps and games"
 date = "Mar 2021 - Apr 2021"
 sample = "A web application made using Django framework which can make the college hostel management much easier."
 link = "https://github.com/anuragdevon/hostelmaven-repo"
 tech = ["django", "postgresql", "bootstrap"]
 
 [[project]]
+title = "The Dark Shadow"
+group = "Apps and games"
+date = "May 2020 - Jul 2020"
+sample = "Created a 3D adventure semi-open world story-driven game using Unreal Engine 4."
+link = "https://www.youtube.com/watch?v=E-uwamSdH4c"
+tech = ["unreal", "cpp"]
+
+[[project]]
+title = "CampusHire"
+group = "Backend and APIs"
+date = "2023"
+sample = "Django REST API for placement management — student profiles, job listings, application tracking, and recruiter dashboards."
+link = "https://github.com/anuragdevon/campus-hire"
+tech = ["python", "django"]
+
+[[project]]
+title = "PassWarden"
+group = "Backend and APIs"
+date = "2023"
+sample = "Password Safe API — secure credential storage, vault management, and access control built with Python, Django, and PostgreSQL."
+link = "https://github.com/anuragdevon/passwarden"
+tech = ["python", "django"]
+
+[[project]]
+title = "News Extractor"
+group = "Backend and APIs"
+date = "2023"
+sample = "An API that pulls the article out of a news link and saves it to CSV and PostgreSQL."
+link = "https://github.com/anuragdevon/news_extract_rest"
+tech = ["python", "flask", "postgresql"]
+
+[[project]]
+title = "API Gateway"
+group = "Backend and APIs"
+date = "2022"
+sample = "gRPC API gateway in Go providing routing, auth middleware, and load balancing for a food-ordering microservices backend."
+link = "https://github.com/anuragdevon/api-gateway"
+tech = ["golang"]
+
+[[project]]
+title = "Order Service"
+group = "Backend and APIs"
+date = "2022"
+sample = "Order microservice in Go gRPC — handles cart, checkout, and order lifecycle for a food-ordering application."
+link = "https://github.com/anuragdevon/order"
+tech = ["golang"]
+
+[[project]]
+title = "Inventory Service"
+group = "Backend and APIs"
+date = "2023"
+sample = "Inventory microservice in Java and Spring with gRPC, part of the food-ordering backend."
+link = "https://github.com/anuragdevon/Inventory"
+tech = ["docker"]
+
+[[project]]
+title = "Auth Service"
+group = "Backend and APIs"
+date = "2023"
+sample = "Authentication microservice in Go and gRPC for the food-ordering backend."
+link = "https://github.com/anuragdevon/auth"
+tech = ["golang"]
+
+[[project]]
+title = "Food Ordering Web App"
+group = "Backend and APIs"
+date = "2023"
+sample = "The React front end of the food-ordering application."
+link = "https://github.com/anuragdevon/react-food-ordering-application"
+tech = ["js"]
+
+[[project]]
+title = "NikWallet"
+group = "Backend and APIs"
+date = "2022"
+sample = "Simple wallet service in Go — account creation, deposits, withdrawals, and transfers with full transaction history."
+link = "https://github.com/anuragdevon/nikwallet"
+tech = ["golang"]
+
+[[project]]
+title = "Authit-Go"
+group = "Backend and APIs"
+date = "2022"
+sample = "Generic authentication microservice in Go — JWT, refresh tokens, role-based access, and Firebase integration."
+link = "https://github.com/anuragdevon/authit-go"
+tech = ["golang", "firebase"]
+
+[[project]]
+title = "Authit-Python"
+group = "Backend and APIs"
+date = "2022"
+sample = "Fast authentication module built with FastAPI and Firebase — drop-in auth layer for any Python service."
+link = "https://github.com/anuragdevon/authit-python"
+tech = ["python", "fastapi", "firebase"]
+
+[[project]]
+title = "Tax Management API"
+group = "Backend and APIs"
+date = "2022"
+sample = "A REST API for managing GST tax records."
+link = "https://github.com/anuragdevon/tax-management-api"
+tech = ["python"]
+
+[[project]]
+title = "Devon Backend"
+group = "Backend and APIs"
+date = "2022"
+sample = "The Go backend of an earlier version of this website."
+link = "https://github.com/anuragdevon/devon-backend"
+tech = ["golang"]
+
+[[project]]
+title = "Shortify"
+group = "Backend and APIs"
+date = "2021"
+sample = "URL shortener in Go and Redis — fast redirect, click analytics, and custom slug support."
+link = "https://github.com/anuragdevon/Shortify"
+tech = ["golang"]
+
+[[project]]
+title = "Devon Rice"
+group = "Linux and automation"
+date = "2026"
+sample = "My Arch Linux and Hyprland desktop: Catppuccin throughout, i3-style keys and a two-monitor setup."
+link = "https://github.com/anuragdevon/devon-rice"
+tech = ["bash"]
+
+[[project]]
+title = "Arch Rice"
+group = "Linux and automation"
+date = "2021"
+sample = "Dotfiles for my earlier Arch Linux and i3 setup."
+link = "https://github.com/anuragdevon/archrice"
+tech = ["bash"]
+
+[[project]]
+title = "Ubuntu Dotfiles"
+group = "Linux and automation"
+date = "2021"
+sample = "Dotfiles for my first i3 setup, on Ubuntu."
+link = "https://github.com/anuragdevon/Ubuntu-dot-files"
+tech = ["bash"]
+
+[[project]]
+title = "Tiny-i3bar"
+group = "Linux and automation"
+date = "October 2021"
+sample = "tiny-i3bar is a lightweight and customizable i3 status bar written in Bash."
+link = "https://github.com/anuragdevon/tiny-i3bar"
+tech = ["bash"]
+
+[[project]]
+title = "GoPrompt"
+group = "Linux and automation"
+date = "2021"
+sample = "Custom interactive shell in Go — command history, tab completion, piping, and built-in utilities."
+link = "https://github.com/anuragdevon/goprompt-repo"
+tech = ["golang"]
+
+[[project]]
+title = "ShellConnect"
+group = "Linux and automation"
+date = "2021"
+sample = "Turns the shell of a remote machine into my own setup when I connect to it."
+link = "https://github.com/anuragdevon/shellconnect-repo"
+tech = ["bash"]
+
+[[project]]
+title = "DockerPress"
+group = "Linux and automation"
+date = "March 2023"
+sample = "Set of scripts to automate the wordpress setup and deployment using Docker containers."
+link = "https://github.com/anuragdevon/dockerpress"
+tech = ["bash", "docker"]
+
+[[project]]
+title = "SmartSocials"
+group = "Linux and automation"
+date = "August 2021"
+sample = "Contains automation bots for different social networking platforms."
+note = "Private code"
+tech = ["python"]
+
+[[project]]
+title = "ScriptSurge"
+group = "Linux and automation"
+date = "2020"
+sample = "A collection of small scripts that save time on everyday tasks."
+link = "https://github.com/anuragdevon/script-surge"
+tech = ["python"]
+
+[[project]]
+title = "Personal Website"
+group = "Websites"
+date = "June 2021"
+sample = "Earlier website modified and rebuilt using the Hugo framework."
+link = "https://anuragkar.netlify.app/"
+tech = ["hugo"]
+
+[[project]]
 title = "Mars Rover Club, Website"
+group = "Websites"
 date = "Feb 2021 - Apr 2021"
 sample = "Website developed for the Mars Rover Society, IIITDM, as a part of their digital presence initiative."
 link = "https://marsroversociety.netlify.app/"
@@ -231,41 +460,95 @@ tech = ["hugo"]
 
 [[project]]
 title = "Vidhai Website"
+group = "Websites"
 date = "Dec 2020 - Jan 2021"
 sample = "Modified and polished the website for Vidhai, a non-profit organisation helping underprivileged students."
 link = "https://vidhai.netlify.app/"
 tech = ["html", "css", "js"]
 
 [[project]]
+title = "LotFinder"
+group = "Experiments, robotics and design"
+date = "2022"
+sample = "Uses random search to allocate single lots."
+link = "https://github.com/anuragdevon/lot-finder"
+tech = ["python"]
+
+[[project]]
+title = "NetLab"
+group = "Experiments, robotics and design"
+date = "2021"
+sample = "A practice site that simulates SQL injection and HTTP parameter pollution, for learning how they work."
+link = "https://github.com/anuragdevon/NetLab"
+tech = ["django", "python"]
+
+[[project]]
+title = "ImageOps"
+group = "Experiments, robotics and design"
+date = "2020"
+sample = "Image processing and computer vision techniques with OpenCV."
+link = "https://github.com/anuragdevon/ImageOps"
+tech = ["python"]
+
+[[project]]
+title = "Virtual Car Automation"
+group = "Experiments, robotics and design"
+date = "2021"
+sample = "Real-time virtual car simulation using Python sockets and Termux — remote control over a local network with live telemetry."
+link = "https://github.com/anuragdevon/virtual-car-automation"
+tech = ["python", "bash"]
+
+[[project]]
+title = "Data Structures 101"
+group = "Experiments, robotics and design"
+date = "2020"
+sample = "Data structures and algorithms in C, kept easy to follow."
+link = "https://github.com/anuragdevon/data-structures101"
+tech = ["c"]
+
+[[project]]
 title = "Static Graph Generator"
+group = "Experiments, robotics and design"
 date = "Jun 2020"
 sample = "Using OpenGL to create a static 2D graph generator."
 link = "https://github.com/anuragdevon/Static-Graph"
 tech = ["cpp"]
 
 [[project]]
-title = "The Dark Shadow"
-date = "May 2020 - Jul 2020"
-sample = "Created a 3D adventure semi-open world story-driven game using Unreal Engine 4."
-link = "https://www.youtube.com/watch?v=E-uwamSdH4c"
-tech = ["unreal", "cpp"]
+title = "Ball Animation"
+group = "Experiments, robotics and design"
+date = "2020"
+sample = "A 2D ball animation in C++ and OpenGL."
+link = "https://github.com/anuragdevon/Ball-Animation"
+tech = ["cpp"]
 
 [[project]]
-title = "IDHA Labs Product Design"
-date = "Aug 2020"
-sample = "Created an innovative product using the concepts of ancient India and space exploration."
-link = "https://drive.google.com/file/d/1ZEJ0zSZnzQxm7oDVnn6fZiCxms3FvuZ7/view?usp=sharing"
-tech = ["fusion"]
+title = "Instructables"
+group = "Experiments, robotics and design"
+date = "2020"
+sample = "Code and documents for the articles I wrote on Instructables."
+link = "https://github.com/anuragdevon/Instructables"
+tech = ["instructables", "cpp"]
 
 [[project]]
 title = "Robocon 2020"
+group = "Experiments, robotics and design"
 date = "Jan 2020 - Jun 2020"
 sample = "Asian Terrestrial Robotics Competition. Designed two rugby-playing robots."
 link = "https://github.com/TARC-IIITDM"
 tech = ["fusion", "c"]
 
 [[project]]
+title = "IDHA Labs Product Design"
+group = "Experiments, robotics and design"
+date = "Aug 2020"
+sample = "Created an innovative product using the concepts of ancient India and space exploration."
+link = "https://drive.google.com/file/d/1ZEJ0zSZnzQxm7oDVnn6fZiCxms3FvuZ7/view?usp=sharing"
+tech = ["fusion"]
+
+[[project]]
 title = "PSP Model"
+group = "Experiments, robotics and design"
 date = "Jun 2020"
 sample = "Created a modified model of PlayStation Portable using Fusion 360."
 link = "https://www.behance.net/gallery/98661545/PSP%28Fusion-Model%29"
