@@ -1,4 +1,5 @@
-// Blog posts from content/blogs in headless Chrome, under the real headers: each post fits a phone
+// Blog posts from content/blogs, and study notes with an animation, in headless Chrome under the real
+// headers: each one fits a phone
 // and its animation survives every button, choice, slider and text box. Runs beside site.test.mjs.
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,6 +14,9 @@ const POSTS = fs.readdirSync('content/blogs').filter(f => f.endsWith('.md') && f
   const src = fs.readFileSync('content/blogs/' + f, 'utf8');
   return { url: `/blogs/${f.slice(0, -3)}/`, date: src.match(/^date: (.+)$/m)[1], demo: src.match(/^demo: (.+)$/m)?.[1] };
 });
+const NOTES = fs.globSync('content/study/*/*.md').map(f => ({
+  url: '/' + f.replace(/^content\//, '').replace(/\.md$/, '/'), demo: fs.readFileSync(f, 'utf8').match(/^demo: (.+)$/m)?.[1],
+})).filter(n => n.demo);
 const WATCH_CSP = `window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));`;
 
 let server, browser, origin;
@@ -51,7 +55,7 @@ test('the blog list is newest first and has every post once', async () => {
   await p.close();
 });
 
-for (const { url, demo } of POSTS) {
+for (const { url, demo } of [...POSTS, ...NOTES]) {
   test(`${url}: fits a phone, links work, the animation takes every input`, { timeout: 60000 }, async () => {
     const p = await open(url);
     assert.equal(await overflow(p), 0, 'horizontal overflow');
@@ -78,3 +82,35 @@ for (const { url, demo } of POSTS) {
     await p.close();
   });
 }
+
+test('Game of Life: the board follows the rules, "In place" shows the bug, cells toggle by tap and keyboard', async () => {
+  const p = await open('/study/lld/game-of-life/');
+  await p.waitFor("document.querySelector('.demo[data-ready]')");
+  const alive = () => p.eval("[...document.querySelectorAll('.d-cell')].flatMap((c, i) => c.classList.contains('is-on') ? [i] : [])");
+  const press = t => p.eval(`[...document.querySelectorAll('.demo button')].find(b => b.textContent === '${t}').click(); true`);
+  const glider = await alive();
+  for (let i = 0; i < 4; i++) await press('Step');
+  assert.deepEqual(await alive(), glider.map(i => i + 15), 'a glider moves one down and one right every 4 steps (14 columns)');
+
+  await press('Blinker');
+  await press('Step');
+  assert.deepEqual(await alive(), [48, 62, 76], 'the blinker stands up');
+  await press('Step');
+  assert.match(await p.eval("document.querySelector('.demo-status').textContent"), /repeats every 2/);
+  await press('In place');
+  await press('Step');
+  assert.ok(await p.eval("document.querySelectorAll('.d-cell.is-wrong').length > 0"), 'in place marks the wrong cells');
+
+  await press('Two boards');
+  await press('Block');
+  await p.eval(`(() => { const r = document.querySelectorAll('.d-cell-bed')[0].getBoundingClientRect();
+    document.querySelector('.demo svg').dispatchEvent(new MouseEvent('click', { clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, bubbles: true })); return true; })()`);
+  assert.ok((await alive()).includes(0), 'a tap draws a cell');
+  await p.eval("for (const key of ['ArrowRight', ' ']) document.querySelector('.demo svg').dispatchEvent(new KeyboardEvent('keydown', { key })); true");
+  assert.ok((await alive()).includes(1), 'arrow keys and Space draw a cell');
+  await p.eval("document.querySelector('.demo').scrollIntoView({ block: 'center' }); true"); // off screen, Play waits
+  await press('Play');
+  await p.waitFor("/generation [1-9]/.test(document.querySelector('.demo svg').textContent)", 5000);
+  await assertClean(p, 'game of life');
+  await p.close();
+});

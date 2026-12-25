@@ -16,7 +16,7 @@ tracks:
     desc: "Patterns, not puzzles: how to recognise the shape of a problem, with 55 worked problems and Java templates."
   - id: lld
     name: "Low-level design"
-    desc: "Turning a fuzzy requirement into clean, extensible, thread-safe classes: a framework, OOP and SOLID drills, and ten designs worked end to end."
+    desc: "Turning a fuzzy requirement into clean, extensible, thread-safe classes: a framework, OOP and SOLID drills, and eleven designs worked end to end."
   - id: hld
     name: "High-level design"
     desc: "System design at scale: services, storage, queues and the trade-offs between them."
