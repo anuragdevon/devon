@@ -63,7 +63,7 @@ title = "Auragika Drive"
 group = "Auragika"
 date = "2026"
 sample = "A 3D driving school in the browser: practise the clutch, gears, signals and reverse parking on Bengaluru-style roads."
-note = "Coming soon"
+link = "https://auragika.com/drive/"
 tech = ["js"]
 
 [[project]]
