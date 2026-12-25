@@ -13,7 +13,7 @@
 | Item | State | Next |
 |------|-------|------|
 | Portfolio (home/about/projects/blogs) | Live | Project entries to update |
-| Blogs | 11 posts live. 20 new search-focused posts with interactive animations on local branch `feat/blog-posts` (2026-12-25), not pushed | Review, then push + PR |
+| Blogs | 11 posts live. 20 new search-focused posts with interactive animations in PR #2 (`feat/blog-posts`, 2026-12-25) | Review and merge (merging deploys) |
 | Search (titles, descriptions, sitemap for all posts) | Fixed on `feat/blog-posts` | After deploy: submit the sitemap in Google Search Console |
 | Study notes | Live, 37 notes: fundamentals 7, behavioural 7, ai-era 4, dsa 6, lld 13 (OOP + SOLID drills added 2026-12-23) | More notes/tracks planned |
 | Study progress (localStorage) | Shipped | — |
@@ -24,7 +24,7 @@
 
 ## Open items / waiting on me
 - [ ] Enable Netlify Forms → form detection for the site (until then the contact form loses submissions).
-- [ ] Review the 20 posts (`git checkout feat/blog-posts && hugo server`, then /blogs/) and say push.
+- [ ] Review the 20 posts in PR #2 (`git checkout feat/blog-posts && hugo server`, then /blogs/) and merge.
 - [ ] The three AI agent posts quote oncall-agent results, and that repo isn't public yet: OK to publish them first?
 - [ ] `ctf-wireshark`, `decorators` and `views-django` are live but missing from the blog list. Add them?
 - [ ] kafkatui (public) has two bugs that its post admits: live messages never reach the screen, and tailing a quiet topic waits forever.
