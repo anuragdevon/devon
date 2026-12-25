@@ -1,0 +1,5 @@
+{{- /* An interactive animation: {{< demo "name" >}}What to try{{< /demo >}}. The script is assets/js/demos/<name>.js,
+       loaded with core.js on that post only (layouts/_default/baseof.html, front matter `demo`). */ -}}
+{{- $name := .Get 0 -}}
+{{- if ne $name .Page.Params.demo }}{{ errorf "%s: demo %q must match `demo` in the front matter" .Page.File.Path $name }}{{ end -}}
+<figure class="demo" data-demo="{{ $name }}"><div class="demo-stage"></div><div class="demo-controls"></div><p class="demo-status" role="status"></p><figcaption>{{ .Inner | .Page.RenderString }}</figcaption><noscript><p class="demo-status">This animation needs JavaScript. The post explains the same thing in words.</p></noscript></figure>

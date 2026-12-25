@@ -13,5 +13,10 @@
         {{/* All behaviour lives in these files; templates carry no inline scripts (CSP). */}}
         {{ $js := slice (resources.Get "js/site.js") (resources.Get "js/blog.js") (resources.Get "js/study.js") | resources.Concat "js/bundle.js" | minify | fingerprint }}
         <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+        {{/* A post's interactive animation: the shared kit plus that one demo. */}}
+        {{ with .Params.demo }}
+        {{ $demo := slice (resources.Get "js/demos/core.js") (resources.Get (printf "js/demos/%s.js" .)) | resources.Concat (printf "js/demo-%s.js" .) | minify | fingerprint }}
+        <script src="{{ $demo.RelPermalink }}" integrity="{{ $demo.Data.Integrity }}" defer></script>
+        {{ end }}
     </body>
 </html>
