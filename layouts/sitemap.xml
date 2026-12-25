@@ -1,0 +1,13 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range where .Pages "Sitemap.Disable" "ne" true }}{{ if .Permalink }}
+  <url><loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}<lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>{{ end }}</url>
+  {{- end }}{{ end }}
+  {{- /* The home page's extra outputs aren't pages to Hugo, so list them here. */}}
+  {{- range slice "about/" "projects/" "blogs/" "blogs/ctf-wireshark/" "blogs/decorators/" "blogs/views-django/" }}
+  <url><loc>{{ . | absURL }}</loc></url>
+  {{- end }}
+  {{- range hugo.Data.blogs.blogs }}{{ if hasPrefix .link "/" }}
+  <url><loc>{{ strings.TrimPrefix "/" .link | absURL }}</loc></url>
+  {{- end }}{{ end }}
+</urlset>

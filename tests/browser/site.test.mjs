@@ -4,57 +4,12 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { SITE, serve } from './serve.mjs';
 
 const { launch, sleep } = createRequire(import.meta.url)('./cdp.cjs');
-
-const SITE = path.resolve(process.env.SITE_DIR || '.build');
-const TYPES = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
-  '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
-  '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml', '.pdf': 'application/pdf',
-};
-
-// ---- static server applying _headers the way Netlify does (a path gets every matching block)
-function parseHeaders() {
-  const rules = [];
-  for (const line of fs.readFileSync(path.join(SITE, '_headers'), 'utf8').split('\n')) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    if (!/^\s/.test(line)) rules.push({ pattern: line.trim(), headers: [] });
-    else { const i = line.indexOf(':'); rules.at(-1).headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]); }
-  }
-  return rules.map(r => ({ ...r, re: new RegExp('^' + r.pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$') }));
-}
-
-function serve() {
-  const rules = parseHeaders();
-  const server = http.createServer((req, res) => {
-    const url = decodeURIComponent(req.url.split('?')[0]);
-    // Netlify Forms stand-in: the contact form POSTs to /.
-    if (req.method === 'POST') {
-      let body = '';
-      req.on('data', c => { body += c; });
-      req.on('end', () => { server.posts.push({ url, type: req.headers['content-type'], body }); res.writeHead(200); res.end('ok'); });
-      return;
-    }
-    let file = path.join(SITE, url.endsWith('/') ? url + 'index.html' : url);
-    let status = 200;
-    if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { file = path.join(SITE, '404.html'); status = 404; }
-    // The upgrade-insecure-requests directive would send the browser to https on this
-    // plain-http test server; everything else in the policy is enforced as deployed.
-    for (const r of rules) if (r.re.test(url)) for (const [k, v] of r.headers) {
-      res.setHeader(k, k === 'Content-Security-Policy' ? v.replace(/;\s*upgrade-insecure-requests/, '') : v);
-    }
-    res.setHeader('Content-Type', TYPES[path.extname(file)] || 'application/octet-stream');
-    res.writeHead(status);
-    fs.createReadStream(file).pipe(res);
-  });
-  server.posts = [];
-  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
 
 // Records CSP violations on the page before any of its scripts run.
 const WATCH_CSP = `window.__csp = []; document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI));`;
@@ -252,8 +207,9 @@ test('blog post: reading progress follows the scroll, copy buttons and TOC work 
 
 test('Building Auragika series: listed newest first, every part renders, links between parts resolve', async () => {
   const p = await open('series-index', 1280, 900, false, '/blogs/');
-  const links = await p.eval("[...document.querySelectorAll('.blog-card')].slice(0, 5).map(a => new URL(a.href).pathname)");
-  assert.deepEqual(links, [...SERIES].reverse(), 'the five parts should lead the blog list, Part 5 first');
+  const links = await p.eval("[...document.querySelectorAll('.blog-card')].map(a => new URL(a.href).pathname)");
+  const first = links.indexOf(SERIES.at(-1));
+  assert.deepEqual(links.slice(first, first + 5), [...SERIES].reverse(), 'the five parts should sit together in the blog list, Part 5 first');
   await p.close();
   for (const [i, url] of SERIES.entries()) {
     const page = await open(`series ${i + 1}`, 375, 812, true, url);
@@ -274,10 +230,10 @@ test('study notes: listed by track, each note has numbered sections, contents, t
   assert.match(tracks[1], /^Technical fundamentals\s+0 \/ 7 done/);
   assert.match(tracks[2], /^Engineering in the AI era\s+0 \/ 4 done/);
   assert.match(tracks[3], /^Data structures & algorithms\s+0 \/ 6 done/);
-  assert.match(tracks[4], /^Low-level design\s+0 \/ 13 done/);
+  assert.match(tracks[4], /^Low-level design\s+0 \/ 14 done/);
   assert.match(tracks[5], /^High-level design\s+coming soon/);
   const notes = await p.eval("[...document.querySelectorAll('.blog-card')].map(a => new URL(a.href).pathname)");
-  assert.equal(notes.length, 37, 'one card per note');
+  assert.equal(notes.length, 38, 'one card per note');
   assert.ok(await p.eval("[...document.querySelectorAll('#nav-mobile a, .nav-links a')].some(a => a.getAttribute('href').endsWith('/study/'))"), 'no Study link in the nav');
   await p.close();
   for (const url of notes) {
@@ -340,17 +296,17 @@ test('study progress: a reader marks notes complete, sees it on /study/, can und
     tracks: [...document.querySelectorAll('.study-count')].map(c => c.textContent).slice(0, 5),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   })`);
-  assert.equal(s.count, '2 of 37 notes done');
+  assert.equal(s.count, '2 of 38 notes done');
   assert.equal(s.now, '2');
   assert.deepEqual(s.done, ['/study/behavioural/growth-and-mindset/', note]);
-  assert.deepEqual(s.tracks, ['1 / 7 done', '1 / 7 done', '0 / 4 done', '0 / 6 done', '0 / 13 done']);
+  assert.deepEqual(s.tracks, ['1 / 7 done', '1 / 7 done', '0 / 4 done', '0 / 6 done', '0 / 14 done']);
   assert.equal(s.overflow, 0, 'study page overflows on a phone');
 
   // Reset takes two clicks.
   await p.eval("document.querySelector('.study-reset').click(); true");
-  assert.equal(await p.eval("document.querySelector('.study-progress-count').textContent"), '2 of 37 notes done', 'one click must not reset');
+  assert.equal(await p.eval("document.querySelector('.study-progress-count').textContent"), '2 of 38 notes done', 'one click must not reset');
   await p.eval("document.querySelector('.study-reset').click(); true");
-  assert.equal(await p.eval("document.querySelector('.study-progress-count').textContent"), '0 of 37 notes done');
+  assert.equal(await p.eval("document.querySelector('.study-progress-count').textContent"), '0 of 38 notes done');
   assert.equal(await p.eval("document.querySelectorAll('.blog-card.is-done').length"), 0);
   assert.equal(await p.eval("localStorage.getItem('study-progress-v1')"), '{}');
   await assertClean(p, 'study progress');

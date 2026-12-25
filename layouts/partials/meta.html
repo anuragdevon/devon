@@ -3,6 +3,22 @@
 
 {{ $title := cond (or .IsPage .IsSection) (printf "%s · %s" .Title site.Title) site.Title }}
 {{ $desc := .Description | default site.Params.Description }}
+{{/* About, Projects, Blogs and the older HTML posts are extra outputs of the home page, so they'd all
+     share its title and description. Give each its own; posts take theirs from data/blogs.toml,
+     and the three posts that aren't listed there are named here (and in layouts/sitemap.xml). */}}
+{{ $path := (urls.Parse .Permalink).Path }}
+{{ $isPost := and .IsPage (eq .Section "blogs") }}
+{{ if .IsHome }}
+  {{ $own := dict
+    "/about/" (slice "About" "Work experience, skills and background of Anurag Kar, a backend engineer in Bengaluru.")
+    "/projects/" (slice "Projects" "Apps and tools built by Anurag Kar, including QuizClash, Pebble, Cadence and Grove.")
+    "/blogs/" (slice "Writing" "Real bugs and builds from Anurag Kar's own apps: Firebase, web apps, Go, CI and AI agents.")
+    "/blogs/ctf-wireshark/" (slice "Cracking the Capture: a CTF with Wireshark" "Solving a capture-the-flag challenge with Wireshark: narrowing down the packets, following streams and finding the flag, with a filter cheatsheet.")
+    "/blogs/decorators/" (slice "Python Decorators and Wrappers" "Python decorators from first principles: functools.wraps, arguments, class decorators, stacking, and real patterns such as timer, retry and cache.")
+    "/blogs/views-django/" (slice "Views in Django" "Function-based and class-based views in Django, generic views, mixins and URL routing, and when to use which.") }}
+  {{ with index $own $path }}{{ $title = printf "%s · %s" (index . 0) site.Title }}{{ $desc = index . 1 }}{{ $isPost = and (hasPrefix $path "/blogs/") (ne $path "/blogs/") }}{{ end }}
+  {{ range hugo.Data.blogs.blogs }}{{ if eq .link $path }}{{ $isPost = true }}{{ $title = printf "%s · %s" .title site.Title }}{{ $desc = .sample }}{{ end }}{{ end }}
+{{ end }}
 <title itemprop="name">{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.Author }}">
@@ -15,7 +31,8 @@
 
 {{/* Open Graph / Twitter */}}
 {{ $og := resources.Get "metadata/android-chrome-512x512.png" }}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+{{ if and .IsPage (eq .Section "blogs") }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">{{ end }}
 <meta property="og:site_name" content="{{ site.Title }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">

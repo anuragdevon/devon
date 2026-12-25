@@ -1,0 +1,17 @@
+{{- /* Every blog post, newest first: Markdown posts (content/blogs) merged with the older HTML posts
+       (data/blogs.toml, dates like "10th Nov 2026"). Returns a slice of
+       dict title, excerpt, link, minutes, date (time), label. */ -}}
+{{- $posts := slice -}}
+{{- range $i, $b := hugo.Data.blogs.blogs -}}
+  {{- $d := replaceRE `^(\d+)(st|nd|rd|th)\s+` "$1 " $b.date -}}
+  {{- $d = replaceRE `^(\d) ` "0$1 " (replace $d "." "") -}}
+  {{- $t := time.AsTime $d -}}
+  {{- /* Same-day posts keep their order in the TOML file. */ -}}
+  {{- $posts = $posts | append (dict "title" $b.title "excerpt" $b.sample "link" $b.link "minutes" $b.time "date" $t "label" $b.date "key" (printf "%s-%03d" ($t.Format "20060102") (sub 999 $i))) -}}
+{{- end -}}
+{{- with site.GetPage "/blogs" -}}
+  {{- range .RegularPages -}}
+    {{- $posts = $posts | append (dict "title" .Title "excerpt" .Description "link" .RelPermalink "minutes" .ReadingTime "date" .Date "label" (printf "%s %s" (.Date.Day | humanize) (.Date.Format "Jan 2006")) "key" (printf "%s-999" (.Date.Format "20060102"))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $posts "key" "desc") -}}

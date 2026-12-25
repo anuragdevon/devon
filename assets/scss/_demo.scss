@@ -1,0 +1,161 @@
+// ============================================================
+// Interactive figures in blog posts (layouts/shortcodes/demo.html, assets/js/demos/)
+// Colours come from the post's own tokens, so both themes work.
+// ============================================================
+.andromeda-blog-content .demo {
+  margin: 28px 0 32px;
+  border: 1px solid var(--border-mid);
+  border-radius: 20px;
+  background: var(--surface0);
+  overflow: hidden;
+  color-scheme: light;
+  [data-theme="dark"] & { color-scheme: dark; }
+
+  .demo-stage {
+    background-image: radial-gradient(var(--border-mid) 1px, transparent 1px);
+    background-size: 18px 18px;
+    padding: 10px 8px 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    margin: 0 auto;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  .demo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 4px;
+  }
+
+  .demo-status {
+    margin: 0;
+    padding: 6px 18px 12px;
+    min-height: 3.6em;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--subtext);
+
+    &[data-tone="good"] { color: var(--green); }
+    &[data-tone="bad"]  { color: var(--maroon); }
+  }
+
+  figcaption {
+    padding: 10px 18px 12px;
+    border-top: 1px dashed var(--border-mid);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--overlay1);
+  }
+
+  .demo-btn, .demo-choice button {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    background: var(--bg);
+    color: var(--text);
+    font: 500 14px/1.2 'DM Sans', system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.15s, opacity 0.15s;
+
+    &:hover { transform: translateY(-1px); }
+    &:active { transform: scale(0.96); }
+    &:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    &[aria-disabled="true"] { opacity: 0.45; cursor: default; transform: none; }
+  }
+  .demo-btn--primary { background: #0b6fa4; border-color: #0b6fa4; color: #fff; }
+
+  .demo-choice {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 24px;
+    background: var(--surface2);
+
+    button { border-color: transparent; background: transparent; min-height: 36px; padding: 0 13px; }
+    button[aria-pressed="true"] { background: var(--bg); border-color: var(--border-strong); }
+  }
+
+  .demo-range, .demo-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    max-width: 420px;
+    font-size: 13px;
+    color: var(--subtext);
+
+    span { white-space: nowrap; }
+    input { flex: 1; min-width: 0; }
+  }
+  .demo-range input { accent-color: var(--blue); height: 32px; touch-action: pan-y; }
+  .demo-input input {
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px 'JetBrains Mono', monospace;
+  }
+
+  // ---- drawing
+  .d-text { fill: var(--text); font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; }
+  .d-mono { font-family: 'JetBrains Mono', monospace; }
+  .d-label, .d-dim { fill: var(--subtext); }
+  .d-ground { stroke: var(--border-strong); stroke-width: 2; stroke-linecap: round; fill: none; }
+  .d-panel { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
+  .d-line { fill: none; stroke: var(--overlay0); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .d-critter { cursor: pointer; }
+  .d-body { stroke: rgba(0, 0, 0, 0.14); stroke-width: 1.5; }
+  .d-legs { fill: none; stroke-width: 5; stroke-linecap: round; }
+  .d-lamp { fill: var(--yellow); }
+  .d-cheek { stroke: rgba(255, 130, 150, 0.6); stroke-width: 6; stroke-linecap: round; }
+  .d-white { stroke: #fff; stroke-width: 11; stroke-linecap: round; }
+  .d-pupil { stroke: #1a202c; stroke-width: 6; stroke-linecap: round; }
+  .d-glint { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .d-mouth { fill: none; stroke: #1a202c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    &.is-open { fill: #7f1d3a; } }
+  .d-bubble { rect, path { fill: var(--text); } .d-text { fill: var(--bg); } }
+  .d-chip {
+    rect { fill: var(--bg); stroke: var(--c); stroke-width: 1.8; }
+  }
+
+  // Game of Life cells: newborns pop in, the dead shrink away, wrong ones turn red
+  .d-cell { cursor: pointer; }
+  .d-cell-bed { fill: var(--bg); stroke: var(--border-mid); }
+  .d-cell-pal { transform: scale(0); transition: transform 0.24s cubic-bezier(0.3, 1.6, 0.6, 1); }
+  .is-on > .d-cell-pal { transform: scale(1); }
+  .d-cell-body { fill: var(--green); }
+  .d-cell-eyes { stroke: #1a202c; stroke-width: 3.6; stroke-linecap: round; }
+  .d-cell-smile { fill: none; stroke: #1a202c; stroke-width: 1.5; stroke-linecap: round; }
+  .is-wrong { .d-cell-bed { stroke: var(--maroon); stroke-width: 2.5; } .d-cell-body { fill: var(--maroon); } }
+  .d-cell-ring { display: none; fill: none; stroke: var(--blue); stroke-width: 2.5; pointer-events: none; }
+  svg:focus-visible { outline: none; .d-cell-ring { display: inline; } }
+
+  // ---- idle life: only while on screen, never with "reduce motion"
+  .d-bob  { transform-origin: 0 24px; animation: d-bob 3s ease-in-out infinite; }
+  .d-eyes { transform-origin: 0 -3px; animation: d-blink 5s linear infinite; }
+  &:not(.is-live) { .d-bob, .d-eyes, .d-spin { animation-play-state: paused; } }
+}
+
+@keyframes d-bob   { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.96); } }
+@keyframes d-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .andromeda-blog-content .demo { .d-bob, .d-eyes, .d-spin { animation: none; } .demo-btn, .d-cell-pal { transition: none; } }
+}

@@ -9,7 +9,9 @@ Hugo-based static portfolio website for Anurag Kar, hosted on Netlify at `https:
 | Path | Contents |
 |------|----------|
 | `assets/` | SCSS, JS, metadata (manifest) — processed by Hugo Pipes |
-| `blog-src/` | Blog post HTML sources |
+| `content/blogs/` | Blog posts in Markdown (all new posts go here) |
+| `blog-src/` | The 11 older blog posts, as HTML |
+| `assets/js/demos/` | Interactive animations for blog posts: `core.js` (the kit) + one file per post |
 | `content/study/` | Study notes, one folder per track |
 | `data/` | All page content as TOML (read-only, see Rules) |
 | `layouts/` | Templates, partials, Markdown render hooks |
@@ -22,6 +24,9 @@ Hugo-based static portfolio website for Anurag Kar, hosted on Netlify at `https:
 - **CSS**: SCSS compiled by Hugo (`assets/scss/site.scss` → minified CSS)
 - **JS**: `assets/js/site.js` + `blog.js` → minified, fingerprinted bundle with SRI; `theme-init.js` loads blocking in `<head>` (pre-paint theme). No Bootstrap JS.
 - **Content**: All data in `data/*.toml`; blog post sources in `blog-src/*.html` (rendered by `layouts/partials/blog-post.html`)
+- **Blog posts**: one Markdown file in `content/blogs/` = one post (front matter: title, subtitle, description, date, topic, demo, next). `layouts/blogs/single.html` renders it, `layouts/partials/posts.html` merges it with `data/blogs.toml` for the list. No routing or TOML changes needed. Each post solves one searchable problem; its title and description are what search shows, so keep them specific and unique. A post can't be dated before the work it describes
+- **Blog animations**: `{{< demo "name" >}}caption{{< /demo >}}` plus `demo: name` in the front matter loads `core.js` + `assets/js/demos/<name>.js` on that page only (study notes can use it too, see `lld/game-of-life.md`). Characters, chips, buttons, sliders and speech bubbles come from the kit. Must work by touch and keyboard, in both themes, with "reduce motion", and never put typed text into HTML
+- **Search**: `layouts/partials/meta.html` gives every page its own title and description; `layouts/sitemap.xml` also lists the home page's extra outputs (About, Projects, old posts). `ctf-wireshark`, `decorators` and `views-django` are live but not in `blogs.toml`, so they're named in both files
 - **Study notes**: Markdown in `content/study/<track>/*.md` (front matter: title, subtitle, description, date, track, weight). Tracks are listed in `content/study/_index.md`. `layouts/study/` renders them in the blog-post look; the render hooks in `layouts/_markup/` turn `##` into numbered sections, `> [!TIP] Title` alerts into callouts, plain quotes into "say it like this" examples, and code fences into copyable code blocks. Adding a note = one Markdown file
 - **Study progress**: `assets/js/study.js` lets a reader mark a note complete (button at the end of each note) and shows overall + per-track progress bars on `/study/`. Stored in the reader's browser only (`localStorage` key `study-progress-v1`, `{ "<note path>": "YYYY-MM-DD" }`), no accounts or backend; elements opt in with `data-study-note="<RelPermalink>"`
 - **Routing**: Hugo custom output formats (About → `/about/`, Blogs → `/blogs/`, Projects → `/projects/`); `/study/` is a normal Hugo section

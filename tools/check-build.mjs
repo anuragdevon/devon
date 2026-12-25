@@ -9,6 +9,7 @@
 //   - no credentials or dead third-party scripts (SMTP, Google Analytics UA) in the output
 //   - target=_blank links carry rel=noopener, images carry alt
 //   - the contact form is a Netlify form with a honeypot
+//   - every blog post is in the sitemap with its own title and description
 //   - study notes (content/study) render fully and stay free of employer and personal details
 // Zero dependencies.
 import fs from 'node:fs';
@@ -95,7 +96,7 @@ for (const page of pages) {
 
 // ---- study notes: every note rendered fully, and nothing employer-specific or personal in them
 const notes = pages.filter(p => /^study\/.+\/index\.html$/.test(p.split(path.sep).join('/')));
-if (notes.length < 37) problems.push(`study: expected at least 37 notes, found ${notes.length}`);
+if (notes.length < 38) problems.push(`study: expected at least 38 notes, found ${notes.length}`);
 for (const note of notes) {
   const html = read(note);
   if (html.includes('§N:')) problems.push(`${note}: unnumbered section marker (layouts/study/single.html)`);
@@ -104,6 +105,30 @@ for (const note of notes) {
   if (!toc || toc !== sections) problems.push(`${note}: ${toc} contents links for ${sections} sections`);
   const leak = html.match(/\b(Swiggy|Instamart|Zomato)\b/i);
   if (leak) problems.push(`${note}: names a company ("${leak[0]}"); keep study notes generic`);
+}
+
+// ---- blog: Markdown posts render fully, and every post (old and new) can be found from search
+// (.build keeps pages of posts renamed since; _redirects names them, so skip those.)
+const renamed = exists('_redirects') ? read('_redirects') : '';
+const posts = pages.map(p => p.split(path.sep).join('/')).filter(p => /^blogs\/[^/]+\/index\.html$/.test(p) && !new RegExp('^/' + p.replace('/index.html', '') + '\\s', 'm').test(renamed));
+if (posts.length < 31) problems.push(`blogs: expected at least 31 posts, found ${posts.length}`);
+const sitemap = exists('sitemap.xml') ? read('sitemap.xml') : '';
+const seen = { title: new Map(), description: new Map() };
+for (const post of posts) {
+  const html = read(post);
+  const url = '/' + post.replace(/index\.html$/, '');
+  if (!sitemap.includes(url + '</loc>')) problems.push(`${post}: not in sitemap.xml`);
+  if (html.includes('§N:')) problems.push(`${post}: unnumbered section marker (layouts/blogs/single.html)`);
+  const found = {
+    title: (html.match(/<title[^>]*>([^<]*)/i) || [])[1],
+    description: (html.match(/<meta name=["']?description["']? content=(?:"([^"]*)"|'([^']*)')/i) || []).slice(1).find(Boolean),
+  };
+  for (const [what, map] of Object.entries(seen)) {
+    if (!found[what]) problems.push(`${post}: no ${what}`);
+    else if (map.has(found[what])) problems.push(`${post}: same ${what} as ${map.get(found[what])}`);
+    else map.set(found[what], post);
+  }
+  if (/class=["']?demo["' >]/.test(html) && !/js\/demo-[\w.-]+\.[0-9a-f]{32,}\.js/.test(html)) problems.push(`${post}: has an animation but not its script`);
 }
 
 // ---- secrets and dead third parties, in every page and script we ship

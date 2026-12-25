@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{ with hugo.Data.blogs }}
 <section id="blogs">
   <div class="container blog">
     <div class="section-title animate-on-scroll">
@@ -7,19 +6,17 @@
       <p>Notes on things I've done.</p>
     </div>
 
-    {{/* Every post, newest first, comes from data/blogs.toml. */}}
-    {{ range $i, $b := .blogs }}
+    {{/* Every post, newest first: content/blogs plus data/blogs.toml (layouts/partials/posts.html). */}}
+    {{ range $i, $b := partial "posts.html" . }}
     {{ $isExternal := or (hasPrefix $b.link "http://") (hasPrefix $b.link "https://") }}
     <a href="{{ $b.link }}" {{ if $isExternal }}target="_blank" rel="noopener"{{ end }}
        class="blog-card animate-on-scroll stagger-{{ add (mod $i 8) 1 }}">
-      <span class="blog-date">{{ $b.date }}</span>
+      <span class="blog-date">{{ $b.label }}</span>
       <div class="blog-body">
         <h3 class="blog-title">{{ $b.title }}</h3>
-        <p class="blog-excerpt">{{ $b.sample }}</p>
+        <p class="blog-excerpt">{{ $b.excerpt }}</p>
         <div class="blog-meta">
-          <span>{{ $b.time }} min read</span>
-          <span>·</span>
-          {{ partial "inline-svg" $b.site }}
+          <span>{{ $b.minutes }} min read</span>
         </div>
       </div>
       <span class="blog-arrow">→</span>
@@ -28,5 +25,4 @@
 
   </div>
 </section>
-{{ end }}
 {{ end }}
